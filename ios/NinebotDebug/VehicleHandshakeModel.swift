@@ -449,7 +449,6 @@ extension VehicleHandshakeModel: VehicleBleClient.Listener {
             self.applyFirmwareForVehicle(identity.serial)
             self.phase = .ready
             self.status("已识别 \(self.maskedSerial(identity.serial))；\(identity.savedKey ? "车端存有密码" : "车端无保存密码")")
-            self.attemptStoredLogin()
         }
     }
 

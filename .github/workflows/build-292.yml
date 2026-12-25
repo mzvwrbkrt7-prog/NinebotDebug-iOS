@@ -1,0 +1,25 @@
+name: Build 2.9.2 IPA
+on: workflow_dispatch
+jobs:
+  build:
+    runs-on: macos-latest
+    steps:
+      - name: Clone iOS and Android 2.9.2
+        run: |
+          git clone --depth 1 https://github.com/mzvwrbkrt7-prog/NinebotDebug-iOS.git ios
+          git clone --depth 1 https://github.com/EVWD1337/NinebotDebug.git android
+          cp android/app/src/main/assets/DIS_v601_v4_Lighting_BLE_v14_Settings_TFT_R4_blueEncrypt.bin android/app/src/main/assets/TFT_Z019CYX25E8C8297_v341_practical_v19_4_blueEncrypt.bin ios/ios/NinebotDebug/Resources/
+          echo aW1wb3J0IHBhdGhsaWIKcD1wYXRobGliLlBhdGgoJ2lvcy9Tb3VyY2VzL05pbmVib3REZWJ1Z0NvcmUvRmlybXdhcmVMaWJyYXJ5LnN3aWZ0Jyk7IHM9cC5yZWFkX3RleHQoKQpzPXMucmVwbGFjZSgncHVibGljIHN0YXRpYyBsZXQgdGZ0U3RvY2tBc3NldCcsJycncHVibGljIHN0YXRpYyBsZXQgZGlzVjE0QXNzZXQgPSAiRElTX3Y2MDFfdjRfTGlnaHRpbmdfQkxFX3YxNF9TZXR0aW5nc19URlRfUjRfYmx1ZUVuY3J5cHQuYmluIgogICAgcHVibGljIHN0YXRpYyBsZXQgZGlzVjE0U2hhMjU2ID0gIjc3YzM2ZGU1OWVjZDJkY2VhNmU2NjBiZjcwZmRkYmQ0NjExOTgyOTIyNTM2ODc5ZmE1YmE5NmZlZWZmNGZkNWMiCiAgICBwdWJsaWMgc3RhdGljIGxldCBkaXNWMTRTaXplID0gMzkyXzk2OAogICAgcHVibGljIHN0YXRpYyBsZXQgdGZ0VjE5NEFzc2V0ID0gIlRGVF9aMDE5Q1lYMjVFOEM4Mjk3X3YzNDFfcHJhY3RpY2FsX3YxOV80X2JsdWVFbmNyeXB0LmJpbiIKICAgIHB1YmxpYyBzdGF0aWMgbGV0IHRmdFYxOTRTaGEyNTYgPSAiM2ZlMjEyNGI0OTRmZThlOWEwMDFjOWI2ZmM1MTI5OTVmMDRjMWU5NzA1N2Y3M2M0NzA0ZTBkYjQ2Y2QxYmVkMCIKICAgIHB1YmxpYyBzdGF0aWMgbGV0IHRmdFYxOTRTaXplID0gMV84MTJfNzg0CiAgICBwdWJsaWMgc3RhdGljIGxldCB0ZnRTdG9ja0Fzc2V0JycnLDEpCnAud3JpdGVfdGV4dChzKQpwPXBhdGhsaWIuUGF0aCgnaW9zL2lvcy9OaW5lYm90RGVidWcvVmVoaWNsZUhhbmRzaGFrZU1vZGVsLnN3aWZ0Jyk7IHM9cC5yZWFkX3RleHQoKQpzPXMucmVwbGFjZSgnY2FzZSB0ZnRTdG9ja1xuJywnY2FzZSB0ZnRTdG9ja1xuICAgICAgICBjYXNlIGRpc1YxNFxuICAgICAgICBjYXNlIHRmdFYxOTRcbicsMSkKcz1zLnJlcGxhY2UoJ2Nhc2UgLmN1c3RvbURJUzonLCcnJ2Nhc2UgLmRpc1YxNDoKICAgICAgICAgICAgZ3VhcmQgaGFzVEZUIGVsc2UgeyB0aHJvdyBGbGFzaEVycm9yLnVuc3VwcG9ydGVkKCJ1bnN1cHBvcnRlZCIpIH0KICAgICAgICAgICAgcmV0dXJuIHRyeSBhc3NldEpvYihGaXJtd2FyZUxpYnJhcnkuZGlzVjE0QXNzZXQsIHNoYTogRmlybXdhcmVMaWJyYXJ5LmRpc1YxNFNoYTI1Niwgc2l6ZTogRmlybXdhcmVMaWJyYXJ5LmRpc1YxNFNpemUsIHRpdGxlOiAiRElTIHYxNCAoMi45LjIpIikKICAgICAgICBjYXNlIC50ZnRWMTk0OgogICAgICAgICAgICBndWFyZCBoYXNURlQgZWxzZSB7IHRocm93IEZsYXNoRXJyb3IudW5zdXBwb3J0ZWQoInVuc3VwcG9ydGVkIikgfQogICAgICAgICAgICByZXR1cm4gdHJ5IGFzc2V0Sm9iKEZpcm13YXJlTGlicmFyeS50ZnRWMTk0QXNzZXQsIHNoYTogRmlybXdhcmVMaWJyYXJ5LnRmdFYxOTRTaGEyNTYsIHNpemU6IEZpcm13YXJlTGlicmFyeS50ZnRWMTk0U2l6ZSwgdGl0bGU6ICJURlQgdjE5LjQgKDIuOS4yKSIsIHRmdDogdHJ1ZSkKICAgICAgICBjYXNlIC5jdXN0b21ESVM6JycnLDEpCnAud3JpdGVfdGV4dChzKQpwPXBhdGhsaWIuUGF0aCgnaW9zL2lvcy9OaW5lYm90RGVidWcvVUkvVmVoaWNsZUhhbmRzaGFrZVZpZXcuc3dpZnQnKTsgcz1wLnJlYWRfdGV4dCgpCnM9cy5yZXBsYWNlKCdkZXRhaWw6ICLmgaLlpI3lhoXnva4gVEZUIOWbuuS7tiIpJywnJydkZXRhaWw6ICLmgaLlpI3lhoXnva4gVEZUIOWbuuS7tiIpCiAgICAgICAgICAgICAgICAgICAgRGl2aWRlcigpLm92ZXJsYXkoVGhlbWUuaGFpcmxpbmUpCiAgICAgICAgICAgICAgICAgICAgd3JpdGVSb3coLmRpc1YxNCwgaWNvbjogImxpZ2h0YnVsYiIsIHRpdGxlOiAiRElTIMK3IHYxNCAoMi45LjIpIiwgZGV0YWlsOiAi5LiOIFRGVCB2MTkuNCDphY3lpZfliLflhpkiLCBkZXN0cnVjdGl2ZTogdHJ1ZSkKICAgICAgICAgICAgICAgICAgICBEaXZpZGVyKCkub3ZlcmxheShUaGVtZS5oYWlybGluZSkKICAgICAgICAgICAgICAgICAgICB3cml0ZVJvdygudGZ0VjE5NCwgaWNvbjogImRpc3BsYXkiLCB0aXRsZTogIlRGVCDCtyB2MTkuNCAoMi45LjIpIiwgZGV0YWlsOiAi5LiOIERJUyB2MTQg6YWN5aWX5Yi35YaZIiwgZGVzdHJ1Y3RpdmU6IHRydWUpJycnLDEpCnM9cy5yZXBsYWNlKCdjYXNlIC50ZnRTdG9jaywgLmN1c3RvbVRGVDonLCdjYXNlIC50ZnRTdG9jaywgLnRmdFYxOTQsIC5jdXN0b21URlQ6JywxKQpwLndyaXRlX3RleHQocykKcHJpbnQoJ3BhdGNoZWQnKQo= | base64 -d > patch.py
+          python3 patch.py
+          grep -c disV14 ios/Sources/NinebotDebugCore/FirmwareLibrary.swift ios/ios/NinebotDebug/VehicleHandshakeModel.swift
+      - name: Build
+        run: |
+          brew install xcodegen
+          cd ios && xcodegen generate --spec ios/project.yml
+          xcodebuild -project ios/NinebotDebug.xcodeproj -scheme NinebotDebug -configuration Release -sdk iphoneos -derivedDataPath build CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" build
+          mkdir -p out/Payload && cp -R build/Build/Products/Release-iphoneos/NinebotDebug.app out/Payload/
+          cd out && zip -qry NinebotDebug-292-unsigned.ipa Payload && shasum -a 256 NinebotDebug-292-unsigned.ipa
+      - uses: actions/upload-artifact@v4
+        with:
+          name: NinebotDebug-292-ipa
+          path: ios/out/

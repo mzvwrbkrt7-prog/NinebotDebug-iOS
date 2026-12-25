@@ -2,7 +2,11 @@ name: Build 2.9.2 IPA
 on: workflow_dispatch
 jobs:
   build:
-    runs-on: macos-26-intel
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-14, macos-15, macos-26, macos-15-intel, macos-26-intel]
+    runs-on: ${{ matrix.os }}
     steps:
       - name: Clone iOS and Android 2.9.2
         run: |
@@ -21,5 +25,5 @@ jobs:
           cd out && zip -qry NinebotDebug-292-unsigned.ipa Payload && shasum -a 256 NinebotDebug-292-unsigned.ipa
       - uses: actions/upload-artifact@v4
         with:
-          name: NinebotDebug-292-ipa
+          name: NinebotDebug-292-ipa-${{ matrix.os }}
           path: ios/out/

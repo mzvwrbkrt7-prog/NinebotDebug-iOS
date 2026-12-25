@@ -2,7 +2,7 @@ name: Build 2.9.2 IPA
 on: workflow_dispatch
 jobs:
   build:
-    runs-on: macos-latest
+    runs-on: macos-26-intel
     steps:
       - name: Clone iOS and Android 2.9.2
         run: |
